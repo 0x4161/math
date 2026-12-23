@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تريكات الفاينل</title>
+<meta name="claude:search" content="Arabic calculator cheat sheet for a discrete math final: for each question shape it shows exactly which calculator buttons to press, with colour-matched numbers that can be edited to get the new keys and answer. Also has 40 practice questions with instant checking, endless new-number drills and a timed mock exam. Yellow page with coloured keys. Also: quiz app, exam prep, nCr, mod, binomial coefficient.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=IBM+Plex+Sans:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1e1423);--ink:light-dark(#231528,#f6eef8);--soft:light-dark(#6a5c70,#bbaac2);--line:light-dark(#ddd3e0,#46344e);--tint:light-dark(#fff3c4,#3b2c1c);--ok:light-dark(#00615f,#6fd6cf);--bad:light-dark(#c2182f,#ff8b95);--sun:#ffcf33;--pen:#231528;--key:light-dark(#4a3a52,#6d5877);--btn:light-dark(#231528,#ffcf33);--btnt:light-dark(#ffffff,#231528)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans","IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Baloo Bhaijaan 2","IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,6vw,52px);font-weight:800}h2{font-size:clamp(25px,3.6vw,34px);font-weight:800}h3{font-size:20px}
+p{margin:0}button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:none;padding:6px 18px}
+button:hover{border-color:currentColor}button.main{background:var(--btn);color:var(--btnt);border-color:var(--btn);font-weight:700}
+:focus-visible{outline:3px solid var(--bad);outline-offset:2px}
+[hidden]{display:none!important}
+.in{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+nav{position:sticky;top:0;z-index:5;background:var(--pen);color:#fff}
+nav .in{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;padding:13px 14px 10px;border-bottom:4px solid transparent;font-weight:500}
+nav a[aria-current]{border-color:var(--sun);color:var(--sun);font-weight:700}
+.hero{background:var(--sun);color:var(--pen);padding-block:clamp(24px,4vw,44px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(24px,5vw,64px);align-items:center}
+.hero p{margin-top:12px;max-width:42ch}.hero :focus-visible{outline-color:var(--pen)}
+.hero .main{background:var(--pen);color:#fff;border-color:var(--pen);margin-top:18px}
+.sheet{color-scheme:light;color:var(--ink);background:#fffdf5;border-radius:6px;padding:14px 18px;box-shadow:7px 8px 0 #d9a400}.bub{max-width:560px;border:1.5px solid #231528;box-shadow:none}.gap{margin:40px 0 12px}
+.bub div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:center;padding-block:4px;border-top:1px solid #f0dfa6}
+.bub div:first-child{border:0}.bub b{font-size:14px;line-height:1.3}
+.bub span{display:flex;flex-wrap:wrap;gap:3px}
+.dot{width:32px;height:32px;min-height:0;padding:0;border-radius:50%;border:1.5px solid #231528;font-size:13px;line-height:1;color:#231528}
+.dot.r{background:#231528;color:#fff}.dot.w{background:#c2182f;border-color:#c2182f;color:#fff}
+.bub small{display:block;font-size:13.5px;padding-top:8px;color:#5a4b3a}
+.hero .chips button{border-color:#231528;background:none}
+.fr{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.15;font-size:.9em}.fr i{font-style:normal;padding:0 4px}.fr i+i{border-top:2px solid currentColor}.alt{margin-top:10px}.alt summary{cursor:pointer;text-decoration:underline;min-height:44px;display:flex;align-items:center;color:var(--soft)}.hero .sheet p{max-width:none;margin-top:0}
+.mean{margin-bottom:8px}.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:16px}.steps>li{counter-increment:s;position:relative;padding-inline-start:40px}
+.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:15px;line-height:1}
+.steps.one>li{padding:0}.steps.one>li::before{display:none}
+.row{direction:ltr;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:8px}.see{display:inline-flex;gap:8px;align-items:center}.see small{color:var(--soft);font-size:14px}.see .out{border:2px solid var(--ok);border-radius:8px;padding:2px 12px}
+.rows{display:grid;gap:4px}.rows .row{padding-block:8px;border-top:1px solid var(--line);margin:0}.rows .v{margin-inline-start:auto;font-weight:700}
+.read{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}.read li{padding-inline-start:16px;position:relative}.read li::before{content:'';position:absolute;inset-inline-start:0;top:.72em;width:7px;height:7px;border-radius:50%;background:var(--bad)}.read+.rows,.mean+.rows{margin-top:12px}
+.parts{display:grid;gap:8px;margin-top:8px}.parts>div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:10px;align-items:center}
+#tests .row+p{margin-top:6px}.hero .sheet .fin{margin-top:12px}.btns{padding-block:28px}#tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px 36px;margin-top:14px}
+kbd.two{position:relative;grid-template-rows:auto auto;gap:2px;padding:4px 9px;align-content:center}kbd.two small{font-size:13px;color:#ffc46b;line-height:1}kbd.two span{white-space:nowrap;line-height:1}kbd.sh{background:#ffb27a;color:#231528;font-size:13px;padding:0 7px}.pair{display:inline-flex;gap:2px}kbd sup{font-size:.7em}kbd.arr{background:#c2182f}kbd{min-height:42px;height:auto!important}
+.grp{border-top:2px solid var(--ink);padding-block:26px 34px}.grp>header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:6px}
+.rx{padding-block:18px}.rx+.rx{border-top:1px solid var(--line)}
+.rx .q{margin:0 0 12px;line-height:2.3}.q small{font-size:14px;color:var(--soft);unicode-bidi:isolate}
+.rx sup{vertical-align:baseline;position:relative;top:-.62em;font-size:.8em;line-height:1}
+.slot{width:calc(var(--w)*1ch + 18px);min-width:38px;height:34px;text-align:center;border:1.5px solid #231528;border-radius:7px;padding:0;font-weight:700;color:#231528;font-size:16px}
+.rx sup .slot{height:30px}.slot.o{background:none;color:var(--ink);border-color:var(--soft)}
+.sgn{min-height:34px;height:34px;line-height:1;width:38px;padding:0;font-weight:700;border:1.5px dashed var(--ink);border-radius:7px}
+.c0{background:#ffcf33}.c1{background:#ff9eb0}.c2{background:#7fe0d6}.c3{background:#cdb4ff}.c4{background:#ffb27a}
+.der{display:inline-grid;place-items:center;height:30px;min-width:26px;padding:0 7px;border-radius:7px;font-weight:700;line-height:1;vertical-align:middle}.der[class*=' c']{color:#231528}.ar{unicode-bidi:isolate}
+.keys{display:inline-flex;flex-wrap:wrap;gap:5px;vertical-align:middle}
+kbd{font:700 17px/1 "IBM Plex Sans","IBM Plex Sans Arabic",sans-serif;display:inline-grid;place-items:center;min-width:36px;height:40px;padding:0 9px;border-radius:7px;background:var(--key);color:#fff}
+kbd.num{background:none;border:1.5px solid var(--soft);color:var(--ink)}kbd[class^=c]{color:#231528}
+.st{direction:ltr;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}.st p,.top{direction:rtl;text-align:right;width:100%}.top{margin-top:4px}
+.out{font-weight:700;font-size:20px;overflow-wrap:anywhere}
+.fin{margin-top:12px;padding:8px 14px;border-radius:8px;background:var(--tint);font-weight:700;display:flex;flex-wrap:wrap;gap:4px 10px}.fin bdi{font-size:20px}
+@media(max-width:480px){.steps>li{padding-inline-start:34px}.parts>div{grid-template-columns:minmax(0,1fr);gap:4px}}.res .fin{background:var(--bg)}.hint{background:var(--tint);padding:8px 16px 14px;border-radius:8px}
+.m{display:inline-block;max-width:100%;unicode-bidi:isolate;font-weight:500}.m sup,.q sup,.opt sup{line-height:0;font-size:.72em}
+main{padding-bottom:64px}.view{padding-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-block:16px}
+.chips button{padding-inline:14px;font-size:15px}.chips [aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--pen);font-weight:700}
+.card{border-top:2px solid var(--ink);padding-top:18px;max-width:820px}
+.meta{display:flex;justify-content:space-between;gap:12px;color:var(--soft);font-size:15px}
+.q{direction:ltr;text-align:left;font-size:20px;line-height:1.55;margin:14px 0 16px;font-weight:500}
+.opts{display:grid;gap:8px;direction:ltr}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;padding:9px 14px;width:100%}
+.opt i{flex:none;width:28px;height:28px;border:1.5px solid currentColor;border-radius:50%;font-style:normal;font-size:13px;display:grid;place-items:center}
+.opt.sq i{border-radius:6px}.opt[aria-checked=true]{border-color:var(--ink)}.opt[aria-checked=true] i{background:var(--ink);color:var(--bg)}
+.opt.y{border-color:var(--ok);color:var(--ok);font-weight:700}.opt.y[aria-checked=true] i{background:var(--ok)}
+.opt.n{border-color:var(--bad);color:var(--bad)}.opt.n i{background:var(--bad)!important}
+.opt:disabled{cursor:default;opacity:1}
+.fill{display:flex;gap:14px;flex-wrap:wrap;direction:ltr}.fill label{display:grid;gap:4px;font-size:15px;color:var(--soft)}
+.fill input{width:210px;max-width:100%;height:50px;font-size:20px;border:1.5px solid var(--soft);border-radius:10px;background:none;padding:0 14px;color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.res{margin-top:18px;padding:14px 18px;border-radius:8px;background:var(--tint)}.res .big{font-size:23px;margin-bottom:4px}
+.good{color:var(--ok)}.wrong{color:var(--bad)}
+.hint{margin-top:16px}.note{color:var(--soft);margin-top:8px;max-width:65ch}
+.start{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.start>div{border-top:2px solid var(--ink);padding-top:16px}.start button{margin-top:14px}
+.score{background:var(--sun);color:var(--pen);padding:24px;border-radius:8px;margin-bottom:24px}.score .big{font-size:56px;font-weight:800}
+.miss{border-top:1px solid var(--line);padding-block:16px;max-width:820px}
+@media(max-width:480px){nav .in{gap:0;justify-content:space-between;padding-inline:8px}nav a{font-size:14px;padding-inline:6px}}
+@media(max-width:760px){.hero .in,.start{grid-template-columns:minmax(0,1fr)}.q{font-size:18px}.sheet{padding:14px}.bub div{grid-template-columns:88px minmax(0,1fr)}}
+</style></head><body>
+<nav aria-label="الأقسام"><div class="in">
+<a href="#tricks">وش أضغط؟</a><a href="#practice">الأسئلة الأربعين</a><a href="#drill">أرقام جديدة</a><a href="#mock">اختبار تجريبي</a></div></nav>
+
+<main>
+<section id="v-tricks">
+<div class="hero"><div class="in">
+  <div><h1>وش أضغط في الحاسبة؟</h1>
+  <p>ندوّر السؤال اللي يشبه سؤالك، ونكتب أرقامك في الخانات الملونة. كل لون في السؤال هو نفس اللون في الأزرار.</p>
+  <div class="chips" id="jump"></div></div>
+  <div class="sheet" id="top"></div>
+ </div></div>
+ <div class="in">
+  <section class="btns"><h2>أول شي: 4 تجارب على الحاسبة</h2>
+  <p class="note">الأزرار هنا مرتبة على حاسبة Deli D991ES Plus. لو طلع الناتج المكتوب، كل اللي تحت يشتغل. <b>كيف نقرأ الأزرار:</b> لو مكتوب SHIFT وجنبه زر فوقه كلمة برتقالية، نضغط SHIFT ونرفع الإصبع، ثم نضغط الزر. الكلمة نفسها مكتوبة فوق الزر في الحاسبة.</p>
+  <div id="tests"></div></section>
+  <div id="tricks"></div>
+ </div>
+</section>
+<section id="v-practice" class="view in" hidden><h2>الأسئلة الأربعين</h2><div class="chips" id="pf"></div><div class="card" id="pc"></div><h3 class="gap">وين وصلت</h3><div class="sheet bub"><section id="sheet"></section><small id="prog"></small></div></section>
+<section id="v-drill" class="view in" hidden><h2>نفس الأفكار بأرقام جديدة</h2><p class="note">أسئلة ما تخلص. الهدف 5 صح ورا بعض في كل موضوع.</p><div class="chips" id="df"></div><div class="card" id="dc"></div></section>
+<section id="v-mock" class="view in" hidden><h2>اختبار تجريبي</h2><div id="mc"></div></section>
+</main>
+
+<script>{
+const $=s=>document.querySelector(s), R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[R(0,a.length-1)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const sup=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>');
+const F=s=>s.replace(/\$([^$]+)\$/g,(_,x)=>'<bdi class="m" dir="ltr">'+sup(x)+'</bdi>');
+const C=(n,r)=>{let v=1;for(let i=1;i<=r;i++)v=v*(n-r+i)/i;return Math.round(v)}, fact=n=>n<2?1:n*fact(n-1);
+const gcd=(a,b)=>b?gcd(b,a%b):a, md=(a,d)=>((a%d)+d)%d, neg=n=>n<0?'('+mn(n)+')':''+n, mn=n=>(''+n).replace('-','−');
+
+/* ---- topics, heaviest first ---- */
+const T=[['bin','ذات الحدين'],['qr','القسمة والباقي'],['mod','mod والتطابق'],['pc','P و C والترتيب'],['bits','البت والعملة'],['prime','الأعداد الأولية'],['ind','الاستقراء'],['div','يقبل القسمة'],['rel','relatively prime']].map(([id,n])=>({id,n}));
+const TN=Object.fromEntries(T.map(t=>[t.id,t]));
+const CB=(n,k)=>{let v=1n;for(let i=1n;i<=BigInt(k);i++)v=v*(BigInt(n)-BigInt(k)+i)/i;return v};
+const isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i==0)return false;return true};
+const facs=n=>{const f=[];for(let p=2;n>1;p++)while(n%p==0){f.push(p);n/=p}return f};
+/* ---- calculator recipes. key: string = button, number = plain, [c,n] = coloured slot c ----
+   go(numbers) gives m: what it means, st: steps {t: what to do, k: keys, parts: labelled keys, r: display, w: how to read it, spoil: hidden in hints},
+   rows: one line per option, alt: another way, a: the answer, x: the answer for the checker */
+/* press(): turns a recipe into the real presses on an ES PLUS style calculator.
+   power opens a box, so its brackets are dropped and the right arrow leaves it; a root ends with SHIFT = to get a decimal */
+const press=a=>{const o=[],dv=a.includes('√');for(let i=0;i<a.length;i++){const x=a[i];
+ if(x=='^'){o.push('^');if(a[i+1]=='('){i+=2;while(a[i]!=')')o.push(a[i++])}else o.push(a[++i]);if(a[i+1]!='=')o.push('▶')}
+ else o.push(x=='='&&dv?'S=':x)}return o};
+/* the caps look like the calculator: press SHIFT, then the key that has the small orange word above it */
+const two=(k,l,s='SHIFT')=>`<span class="pair"><kbd class="sh">${s}</kbd><kbd class="two">${l?`<small>${l}</small>`:''}<span>${k}</span></kbd></span>`;
+const CAP={'nCr':two('÷','nCr'),'nPr':two('×','nPr'),'x!':two('x<sup>−1</sup>','x!'),'S=':two('=',''),'MIX':two('S⇔D',''),'Σ':two('log<sub>■</sub>□','Σ'),'X':two(')','X','ALPHA'),'√':'<kbd><span>√<sup>■</sup></span></kbd>','^':'<kbd><span>x<sup>■</sup></span></kbd>','▶':'<kbd class="arr">▶</kbd>'};
+const keys=a=>`<span class="keys" dir="ltr">${press(a).map(x=>Array.isArray(x)?`<kbd class="c${x[0]}">${mn(x[1])}</kbd>`:typeof x=='number'?`<kbd class="num">${mn(x)}</kbd>`:CAP[x]||`<kbd>${x}</kbd>`).join('')}</span>`;
+const L=x=>`<bdi dir="ltr">${x}</bdi>`;
+const fr=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const frac=(a,d)=>{const g=gcd(Math.abs(a),d);return a%d==0?mn(a/d):(a<0?'−':'')+fr(Math.abs(a)/g,d/g)};
+/* A ÷ d for the size of a: Q whole part, m left over, g = how much the calculator simplified the fraction */
+const dv=(a,d)=>{const A=Math.abs(a),Q=Math.floor(A/d),m=A%d,g=m?gcd(m,d):1;return a>=0||!m?{A,Q,m,g,q:a<0?-Q:Q,r:m}:{A,Q,m,g,q:-Q-1,r:d-m}};
+/* the shared first steps of every quotient / remainder / mod question */
+const divide=(z,d,neg,lq='',lr='')=>{const{A,Q,m,g}=z,st=[{t:neg?'نكتب الرقم <b>بدون السالب</b> ونقسم:':'نقسم:',k:[[0,A],'÷',[1,d],'='],r:frac(A,d),w:!m?['طلع رقم بدون كسر، يعني ما بقى شي: الـ remainder = <b>0</b>.']:!Q?[`${A} أصغر من ${d}، فما تدخل ولا مرة. الرقم الكبير = <b>0</b>، والباقي = <b>${m}</b>.`]:[]}];
+ if(m&&Q)st.push({t:'الحين نخلي الرقم الكبير يطلع لحاله جنب الكسر:',k:['MIX'],r:Q+' '+fr(m/g,d/g),w:g>1?[]:[`الرقم الكبير: <b>${Q}</b>${lq}`,`الرقم اللي فوق الكسر: <b>${m}</b>${lr}`]});
+ if(g>1)st.push({t:`الرقم اللي تحت صار ${d/g} بدل ${d}، لأن الحاسبة صغّرت الكسر. نرجّعه: ${d} ÷ ${d/g} = ${g}، ونضرب اللي فوق في ${g}:`,k:[m/g,'×',g,'='],r:m,w:[...(Q?[`الرقم الكبير: <b>${Q}</b>${lq}`]:[]),`اللي فوق الكسر بعد التصحيح: <b>${m}</b>${lr}`]});
+ return st};
+const EXD='<b>تغيّر الرقم اللي تحت الكسر؟</b> مثال: 20 ÷ 8 يطلع '+L('2 '+fr(1,2))+' والمفروض تحت 8. نقسم 8 ÷ 2 = 4، ونضرب اللي فوق في 4: الـ remainder = 4.';
+const EX0='<b>طلع رقم بدون كسر؟</b> الـ remainder = 0.';
+const plus=(n,k,op)=>{const o=[1];for(let i=1;i<=k;i++)o.push(op,[0,n],...(i>1?['nCr',i]:[]));return o};
+const sign=(s,p,v)=>s>0?[]:[{t:`<b>الإشارة:</b> نشوف الرقم اللي فوق ${v}، وهو ${p}. `+(p%2?`${p} رقم <b>فردي</b>، فنحط <b>سالب</b> قدام الجواب.`:`${p} رقم <b>زوجي</b>، فالجواب <b>موجب</b>. ننسى السالب.`)}];
+const sci=r=>{const t=String(r);return t.length>10?[`الجواب أطول من الشاشة، فتكتبه الحاسبة كذا: ${L('<b>'+Number(r).toExponential(9).replace(/e\+(\d+)/,'×10<sup>$1</sup>')+'</b>')}. الرقم الصغير فوق الـ10 هو كم خانة نحرك الفاصلة يمين${r%(10n**BigInt(t.length-10))?'، وآخر الأرقام تكون مقرّبة':''}.`]:[]};
+const rows=(xs,f)=>{const rows=xs.map(f);return{st:[],rows,x:xs.filter((_,i)=>rows[i].ok)}};
+const yes=ok=>ok?'نختاره':'لا';
+const sigma=(n,a,b,ca,cb)=>[['نفتح Σ:',['Σ']],['نكتب في أول خانة:',[[0,n],'nCr','X']],['سهم، ثم من وين نبدأ:',['▶',ca!=null?[ca,a]:a]],['سهم، ثم وين نوقف:',['▶',[cb,b]]],['وآخر شي:',['=']]];
+const RX={
+b2:{t:'bin',d:[2,19,12,-1],h:'Find the coefficient of x<sup>{2}</sup> in ({0} {s3} x)<sup>{1}</sup>.',lim:v=>v[1]<=60&&v[2]<=v[1],
+ go:([A,n,p,s])=>{const m=CB(n,p)*BigInt(A)**BigInt(n-p),r=s<0&&p%2?-m:m;return{st:[{t:`نطرح الرقمين الصغار اللي فوق: ${L(`${n} − ${p} = <b>${n-p}</b>`)}`},{t:'نكتب في الحاسبة:',k:[[1,n],'nCr',[2,p],'×',[0,A],'^',[4,n-p],'='],r:m,w:sci(m)},...sign(s,p,'x')],x:[Number(r)],a:mn(r)}}},
+b1:{t:'bin',d:[11,3],h:'Find the coefficient of x<sup>{1}</sup>y<sup>{q}</sup> in (x + y)<sup>{0}</sup>.',lim:v=>v[0]<=60&&v[1]<=v[0],q:v=>v[0]-v[1],
+ go:([n,p])=>({st:[{t:'نكتب الرقم اللي فوق القوس، ثم nCr، ثم الرقم اللي فوق x:',k:[[0,n],'nCr',[1,p],'='],r:CB(n,p),w:[`ما نكتب الـ${n-p} اللي فوق y، لأنها محسوبة لحالها: ${L(`${p} + ${n-p} = ${n}`)}`]}],x:[Number(CB(n,p))],a:mn(CB(n,p))})},
+b0:{t:'bin',d:[11,5],h:'What is the coefficient of x<sup>{1}</sup> in (1 + x)<sup>{0}</sup>?',lim:v=>v[0]<=60&&v[1]<=v[0],
+ go:([n,p])=>({st:[{t:'نكتب الرقم اللي فوق القوس، ثم nCr، ثم الرقم اللي فوق x. الـ1 اللي داخل القوس ما يغيّر شي:',k:[[0,n],'nCr',[1,p],'='],r:CB(n,p)}],x:[Number(CB(n,p))],a:mn(CB(n,p))})},
+b3:{t:'bin',d:[3,2,17,8,1],h:'What is the coefficient of x<sup>{3}</sup>y<sup>{q}</sup> in the expansion of ({0}x {s4} {1}y)<sup>{2}</sup>?',lim:v=>v[2]<=60&&v[3]<=v[2],q:v=>v[2]-v[3],
+ go:([A,B,n,p,s])=>{const q=n-p,m=CB(n,p)*BigInt(A)**BigInt(p)*BigInt(B)**BigInt(q),r=s<0&&q%2?-m:m;return{st:[{t:`كل رقم داخل القوس يأخذ الأس حق حرفه:<br>الـ${A} جنب x، فتأخذ ${p}.<br>الـ${B} جنب y، فتأخذ ${q}.`},{t:'نكتب في الحاسبة:',k:[[2,n],'nCr',[3,p],'×',[0,A],'^',[3,p],'×',[1,B],'^',[4,q],'='],r:m,w:sci(m)},...sign(s,q,'y')],x:[Number(r)],a:mn(r)}}},
+bt:{t:'bin',d:[120],h:'How many terms are there in the expansion of (x + y)<sup>{0}</sup> after like terms are collected?',go:([n])=>({st:[{t:'الرقم اللي فوق القوس، ونزيد عليه 1:',k:[[0,n],'+',1,'='],r:n+1}],x:[n+1],a:n+1})},
+be:{t:'bin',d:[3,2,5,-1],h:'Identify the expression obtained when ({0}x {s3} {1}y)<sup>{2}</sup> is expanded.',lim:v=>v[2]>1&&v[2]<=12,
+ go:([A,B,n,s])=>{const g=[...Array(n+1)].map((_,i)=>s<0&&i%2?'−':'+').join(' ');return{m:'بدون حاسبة. ننسى الأرقام والحروف، ونطالع <b>الإشارات بس</b>.',st:[{t:s<0?'داخل القوس <b>ناقص</b>، فالإشارات لازم تمشي كذا:':'داخل القوس <b>زائد</b>، فكل الإشارات لازم تكون زائد:',r:g},{t:s<0?'نحذف أي خيار يبدأ بناقص، وأي خيار فيه إشارتين متشابهتين ورا بعض.':'نحذف أي خيار فيه ناقص.'},{t:'اللي يبقى هو الجواب. وإذا أول رقم ما قدامه إشارة، يعني موجب.'}],a:g,
+  altT:'بقى خيارين إشاراتهم صح؟ (نادر)',alt:[{n:`نتأكد من ثاني رقم في الخيار. الأس ينقص واحد: ${L(`${n} − 1 = ${n-1}`)}. نقارن الرقم بدون إشارته:`,k:[[2,n],'×',[0,A],'^',[4,n-1],...(B>1?['×',[1,B]]:[]),'='],r:n*A**(n-1)*B}]}}},
+bb:{t:'bin',d:[200,105,-1],h:'What is the coefficient of x<sup>{q}</sup>y<sup>{1}</sup> in the expansion of (2x {s2} 3y)<sup>{0}</sup>?',lim:v=>v[1]<=v[0],q:v=>v[0]-v[1],
+ go:([n,q,s])=>{const g=s<0&&q%2;return{m:'هذا اللي خياراته فيها أسس ضخمة. بدون حاسبة، نحذف خيارات بس.',st:[{t:`نحذف أي خيار ما فيه ${L(`C(<b>${n}</b>, …)`)}. أول رقم داخل C لازم يكون الرقم اللي فوق القوس.`},{t:s<0?`نشوف الرقم اللي فوق y، وهو ${q}. ${q%2?`<b>فردي</b>، فنختار الخيار اللي <b>قدامه ناقص</b>.`:`<b>زوجي</b>، فنختار الخيار اللي <b>ما قدامه ناقص</b>.`}`:'داخل القوس زائد، فنختار الخيار اللي <b>ما قدامه ناقص</b>.'}],a:`<span class="ar" dir="rtl">اللي ${g?'قدامه ناقص':'ما قدامه ناقص'} وفيه ${L(`C(${n}, …)`)}</span>`}}},
+qp:{t:'qr',d:[789,23],h:'Identify the quotient and remainder when {0} is divided by {1}.',lim:v=>v[1]>0,ex:[EX0,EXD],rd:['الرقم الكبير = <b>quotient</b>','اللي فوق الكسر = <b>remainder</b>'],
+ go:([a,d])=>{const z=dv(a,d);return{m:`السؤال يعني: كم مرة تدخل ${d} في ${a}، وكم يبقى؟`,st:[...divide(z,d,0,'، هذا الـ <b>quotient</b>','، هذا الـ <b>remainder</b>')],x:[z.q,z.r],a:`(${z.q}, ${z.r})`}}},
+qn:{t:'qr',d:[111,11],h:'Identify the quotient and remainder when −{0} is divided by {1}.',lim:v=>v[1]>0,ex:['<b>طلع رقم بدون كسر؟</b> ما نزيد 1. نحط سالب قدام الرقم، والـ remainder = 0.',EXD],rd:['quotient = الرقم الكبير + 1، وقدامه سالب','remainder = اللي تحت الكسر ناقص اللي فوق'],
+ go:([a,d])=>{const z=dv(-a,d);return{m:'الرقم سالب: نحسبه عادي بدون السالب، ثم نعدّل الرقمين في الآخر.',st:[...divide(z,d,1),...(z.m?[{t:`<b>quotient:</b> نزيد 1 على الرقم الكبير، ونحط سالب:`,spoil:1,w:[`${L(`${z.Q} + 1 = ${z.Q+1}`)}، يعني <b>${L('−'+(z.Q+1))}</b>`]},{t:'<b>remainder:</b> الرقم اللي في السؤال تحت ناقص اللي فوق الكسر:',spoil:1,k:[[1,d],'−',z.m,'='],r:d-z.m}]:[{t:'<b>quotient:</b> نحط سالب قدام الرقم:',spoil:1,w:[`<b>${L(mn(z.q))}</b>`]}])],x:[z.q,z.r],a:`(${mn(z.q)}, ${z.r})`}}},
+mp:{t:'mod',d:[194,19],h:'Evaluate: {0} mod {1}',lim:v=>v[1]>0,ex:['<b>طلع رقم بدون كسر؟</b> الجواب 0.',EXD],rd:['اللي فوق الكسر = <b>الجواب</b>'],
+ go:([a,d])=>{const z=dv(a,d);return{m:`mod يعني: نقسم ${a} على ${d}، و<b>كم يبقى؟</b> الباقي هو الجواب.`,st:[...divide(z,d,0,'، ما نحتاجه','، هذا <b>الجواب</b>')],x:[z.r],a:z.r}}},
+mn:{t:'mod',d:[98,13],h:'Evaluate: −{0} mod {1}',lim:v=>v[1]>0,ex:['<b>طلع رقم بدون كسر؟</b> الجواب 0.',EXD],rd:['الجواب = اللي تحت الكسر ناقص اللي فوق'],
+ go:([a,d])=>{const z=dv(-a,d);return{m:'الرقم سالب: نحسبه عادي بدون السالب، ثم نطرح مرة وحدة في الآخر.',st:[...divide(z,d,1),z.m?{t:`لأن الرقم سالب، نطرح: ${d} ناقص اللي فوق الكسر:`,spoil:1,k:[[1,d],'−',z.m,'='],r:d-z.m}:{t:'الجواب <b>0</b>.',spoil:1}],x:[z.r],a:z.r}}},
+mc:{t:'mod',d:[5,13,103,-34,-122,96],h:'Identify the integers that are congruent to {0} modulo {1}.<br>{2} &ensp;{3} &ensp;{4} &ensp;{5}',o:2,lim:v=>v[1]>0,
+ go:([c,m,...xs])=>({m:`لكل خيار: نطرح ${c}، ثم نقسم على ${m}.`,rule:['طلع رقم بدون كسر = <b>نختاره</b>','طلع كسر = <b>لا</b>'],...rows(xs,x=>({k:['(',x,'−',[0,c],')','÷',[1,m],'='],r:frac(x-c,m),ok:(x-c)%m==0,v:yes((x-c)%m==0)}))})},
+pf:{t:'pc',d:[7],h:'Find the total number of different permutations of the set &#123;a, b, c, d, e, f, g&#125;. <small dir="rtl">عدد الحروف:</small> {0}',lim:v=>v[0]<=18,go:([n])=>({st:[{t:`نعدّ الحروف اللي بين القوسين: <b>${n}</b>`},{t:'نكتب العدد ثم x!',k:[[0,n],'x!','='],r:fact(n)}],x:[fact(n)],a:fact(n)})},
+pp:{t:'pc',d:[6,3],h:'Find the value of P({0}, {1}).',lim:v=>v[1]<=v[0]&&v[0]<=18,go:([n,r])=>({st:[{t:'نكتب الرقمين بنفس الترتيب، وبينهم nPr بدل الفاصلة:',k:[[0,n],'nPr',[1,r],'='],r:fact(n)/fact(n-r)}],x:[fact(n)/fact(n-r)],a:fact(n)/fact(n-r)})},
+pk:{t:'pc',d:[5,2],h:'Find the value of C({0}, {1}).',lim:v=>v[1]<=v[0]&&v[0]<=50,go:([n,r])=>({st:[{t:'نكتب الرقمين بنفس الترتيب، وبينهم nCr بدل الفاصلة:',k:[[0,n],'nCr',[1,r],'='],r:C(n,r)}],x:[C(n,r)],a:C(n,r)})},
+e1:{t:'bits',d:[12,4],h:'Bit strings of length {0} having <b>exactly</b> {1} 1s.<br>A coin flipped {q} times, <b>exactly</b> {w} heads.',lim:v=>v[1]<=v[0]&&v[0]<=40,q:v=>v[0],w:v=>v[1],go:([n,k])=>({m:`exactly ${k} يعني: <b>${k} بالضبط</b>.`,st:[{t:'نكتب الطول (أو عدد الرميات)، ثم nCr، ثم العدد المطلوب:',k:[[0,n],'nCr',[1,k],'='],r:C(n,k)}],x:[C(n,k)],a:C(n,k)})},
+e2:{t:'bits',d:[9,4],h:'Bit strings of length {0} having <b>at most</b> {1} 1s.<br>A coin flipped {q} times, <b>at most</b> {w} heads.',lim:v=>v[1]<=v[0]&&v[0]<=40,q:v=>v[0],w:v=>v[1],
+ go:([n,k])=>{let r=0;for(let i=0;i<=k;i++)r+=C(n,i);return{m:`at most ${k} يعني: <b>${k} أو أقل</b>. فنبدأ من 0 ونوقف عند ${k}.`,st:[{t:'Σ يجمعها كلها مرة وحدة. فيه ثلاث خانات، والسهم ينقلنا من خانة للثانية:',parts:sigma(n,0,k,null,1),r}],alt:[{n:`نبدأ دايم بـ 1 ثم ${n}، وبعدها نكمل nCr من 2 إلى ${k}:`,k:[...plus(n,k,'+'),'='],r}],x:[r],a:r}}},
+e3:{t:'bits',d:[10,4],h:'Bit strings of length {0} having <b>at least</b> {1} 1s.<br>A coin flipped {q} times, <b>at least</b> {w} heads.',lim:v=>v[1]<=v[0]&&v[1]>0&&v[0]<=40,q:v=>v[0],w:v=>v[1],
+ go:([n,k])=>{let r=2**n;for(let i=0;i<k;i++)r-=C(n,i);return{m:`at least ${k} يعني: <b>${k} أو أكثر</b>. فنبدأ من ${k} ونوقف عند ${n}، اللي هو الطول كامل.`,st:[{t:'Σ يجمعها كلها مرة وحدة. فيه ثلاث خانات، والسهم ينقلنا من خانة للثانية:',parts:sigma(n,k,n,1,0),r}],alt:[{n:`نطرح من ${L(`2<sup>${n}</sup>`)} كل اللي أقل من ${k}، ونوقف عند ${k-1}:`,k:[2,'^',[0,n],'−',...plus(n,k-1,'−'),'='],r}],x:[r],a:r}}},
+pr:{t:'prime',d:[21,29,71,97,111,143],o:0,h:'Identify the integers that are prime.<br>{0} &ensp;{1} &ensp;{2} &ensp;{3} &ensp;{4} &ensp;{5}',lim:v=>v.every(x=>x>1&&x<1e6),ex:['<b>الرقم أصغر من 12؟</b> الـ prime منها بس: 2، 3، 5، 7، 11.','<b>الرقم من 169 إلى 288؟</b> نقسم على 30030 بدل 2310، ونفس الفكرة.','<b>ليش 2310؟</b> لأنه '+L('2×3×5×7×11')+'، فيفحص القسمة على الخمسة مرة وحدة.'],
+ go:xs=>({m:'نقسم كل خيار على <b>2310</b> دايم، ونطالع الرقم اللي <b>تحت</b> الكسر.',rule:['تحت بقى 2310 = <b>prime</b>، نختاره','تحت تغيّر = <b>مو prime</b>'],...rows(xs,x=>{const M=x<169?2310:x<289?30030:x<361?510510:0,ok=isP(x),v=ok?'prime، نختاره':'مو prime';if(x<12)return{n:`${x}: رقم صغير معروف`,ok,v};if(M)return{k:[x,'÷',M,'='],r:frac(x,M),ok,v};return ok?{n:`${x}: كبير على هذي الطريقة`,ok,v}:{k:[x,'÷',facs(x)[0],'='],r:x/facs(x)[0],ok,v}})})},
+pg:{t:'prime',d:[667],h:'The <b>greatest</b> / <b>smallest</b> prime factor of {0} is:',lim:v=>v[0]>1&&v[0]<1e6,ex:['<b>الـ primes بالترتيب:</b> 2، 3، 5، 7، 11، 13، 17، 19، 23، 29، 31'],
+ go:([n])=>{const f=facs(n),q=Math.sqrt(n),W=Number.isInteger(q),st=[{t:'نحسب الجذر:',k:['√',[0,n],'='],r:W?q:(Math.floor(q*100)/100).toFixed(2)+'…',w:W&&isP(q)?[`طلع رقم كامل بدون فاصلة، وهو prime: <b>${q}</b>. هذا هو الجواب للـ greatest والـ smallest.`]:[]}];
+  if(!(W&&isP(q))){const p=[...new Set(f)].filter(p=>p<=q).pop();if(p&&f.length>1){let x=n/p;st.push({t:W?'الناتج مو prime، فنجرب نقسم على الـ primes اللي أصغر منه وننزل، لين يطلع رقم <b>بدون كسر</b>:':'طلع بفاصلة. نقسم على أقرب prime <b>أصغر</b> من الناتج، وإذا طلع كسر ننزل للي قبله، لين يطلع رقم <b>بدون كسر</b>:',k:[[0,n],'÷',p,'='],r:x,spoil:1});if(!isP(x))facs(x).slice(0,-1).forEach((d,i)=>{st.push({t:i?'ونكمل:':`${x} مو prime، فنقسمه بعد:`,k:[x,'÷',d,'='],r:x/d,spoil:1});x/=d});
+   st.push({t:`الـ primes اللي طلعت لنا: <b>${[...new Set(f)].join(' و ')}</b>`,spoil:1,w:[`greatest يعني الأكبر: <b>${f.at(-1)}</b>`,`smallest يعني الأصغر: <b>${f[0]}</b>`]})}else st.push({t:`ما يقسم على أي prime، فهو نفسه prime: <b>${n}</b>`,spoil:1})}
+  return{st,x:[f[0],f.at(-1)],a:`smallest = ${f[0]}, greatest = ${f.at(-1)}`,rd:W&&isP(q)?null:['نقسم الرقم على أقرب prime أصغر من الجذر وننزل، لين يطلع رقم بدون كسر','القاسم والناتج هم الـ primes: الكبير greatest والصغير smallest']}}},
+pt:{t:'prime',d:[10],h:'Identify the prime factorization of {0}!.',lim:v=>v[0]>1&&v[0]<=13,
+ go:([n])=>{const f=facs(fact(n)),e=[...new Set(f)].map(p=>[p,f.filter(x=>x==p).length]);return{st:[{t:'نحسب الرقم اللي في السؤال:',k:[[0,n],'x!','='],r:fact(n)},{t:'نكتب كل خيار في الحاسبة زي ما هو. الخيار اللي يطلع <b>نفس الرقم</b> هو الجواب.'},{t:'هذا هو الخيار الصح:',spoil:1,k:[...e.flatMap(([p,c],i)=>[...(i?['×']:[]),p,...(c>1?['^',c]:[])]),'='],r:fact(n)}],a:e.map(([p,c])=>p+(c>1?`<sup>${c}</sup>`:'')).join('·')}}},
+i1:{t:'ind',d:[],h:'Identify the <b>inductive hypothesis</b>.',go:()=>({m:'بدون حاسبة. الجواب هو <b>نفس معادلة السؤال</b>، بس كل n صارت k.',st:[{t:'نطالع آخر معادلة السؤال. في ورقتك:',r:'n/(n+1)'},{t:'نبدّل n بـ k، وندوّر الخيار اللي آخره كذا:',r:'k/(k+1)'},{t:`لو بقى أكثر من خيار، نختار اللي فيه ${L('k &gt; 0')} ونحذف اللي فيه ${L('k &lt; 0')}.`}]})},
+i2:{t:'ind',d:[],h:'Identify the statement <b>P(k+1)</b>.',go:()=>({m:'بدون حاسبة. نطالع <b>آخر حد قبل علامة =</b>.',st:[{t:'آخر حد في السؤال بعد ما نحط k بدل n. في ورقتك:',r:'1/(k(k+1))'},{t:`نبدّل كل k بـ ${L('k+1')}. يعني k تصير ${L('k+1')}، و ${L('k+1')} تصير ${L('k+2')}:`,r:'1/((k+1)(k+2))'},{t:`نختار الخيار اللي فيه هذا الحد، ومعه ${L('k &gt; 0')}.`}]})},
+i3:{t:'ind',d:[],h:'What do you need to prove in the <b>inductive step</b>?',go:()=>({m:'بدون حاسبة. نطالع الجزء اللي بعد كلمة <b>then</b>، ونفحص شيئين.',st:[{t:`لازم يكون فيه <b>حد زيادة</b> داخله ${L('(k+1)')}. في ورقتك:`,r:'+ (k+1)<sup>3</sup>'},{t:`لازم آخره تكون فيه كل k صارت ${L('k+1')}، والأس اللي برا القوس <b>ما يتغير</b>:`,r:'((k+1)(k+2)/2)<sup>2</sup>'},{t:'أي خيار ناقصه واحد من الاثنين نحذفه.'}]})},
+dd:{t:'div',d:[17,68,84,357,1001],o:1,h:'Identify the numbers that are divisible by {0}.<br>{1} &ensp;{2} &ensp;{3} &ensp;{4}',lim:v=>v[0]>0,go:([d,...xs])=>({m:`نقسم كل خيار على ${d}.`,rule:['طلع رقم بدون كسر = <b>نختاره</b>','طلع كسر = <b>لا</b>'],...rows(xs,x=>({k:[x,'÷',[0,d],'='],r:frac(x,d),ok:x%d==0,v:yes(x%d==0)}))})},
+rl:{t:'rel',d:[28,13,2,7,17,4],o:1,h:'Identify the integers that are <b>not</b> relatively prime to {0}.<br>{1} &ensp;{2} &ensp;{3} &ensp;{4} &ensp;{5}',lim:v=>v.every(x=>x>0)&&v[0]>1&&v[0]<1e4,ex:['<b>انتبه لكلمة not في السؤال.</b> إذا موجودة نختار اللي تغيّر. إذا مو موجودة نختار اللي بقى نفسه.'],
+ go:([n,...xs])=>({m:`نقسم كل خيار على ${n}، ونطالع الرقم اللي <b>تحت</b> الكسر.`,rule:[`تحت تغيّر، أو ما فيه كسر = <b>not</b> relatively prime`,`تحت بقى ${n} = relatively prime`],...rows(xs,x=>{const ok=gcd(x,n)>1;return{k:[x,'÷',[0,n],'='],r:frac(x,n),ok,v:ok?'تغيّر: not relatively prime':`بقى ${n}: relatively prime`}})})}
+};
+const out=r=>`<b class="out" dir="ltr">${typeof r=='bigint'||typeof r=='number'?mn(r):r}</b>`;
+const see=r=>`<span class="see"><small>يطلع</small>${out(r)}</span>`;
+const ul=(a,c)=>a&&a.length?`<ul class="${c}">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
+const steps=(id,v,hide)=>{const x=RX[id],o=x.go(v),st=o.st.filter(s=>!(hide&&s.spoil));
+ return(o.m?`<p class="mean">${o.m}</p>`:'')+ul(o.rule,'read')
+ +(st.length?`<ol class="steps${st.length<2?' one':''}">${st.map(s=>{const k=s.k||s.parts;return`<li>${s.t?`<p>${s.t}</p>`:''}${s.parts?`<div class="parts">${s.parts.map(([l,a])=>`<div><span>${l}</span>${keys(a)}</div>`).join('')}</div>`:''}${s.k||s.r!=null?`<div class="row">${s.k?keys(s.k):''}${s.r==null||k&&hide?'':k?see(s.r):out(s.r)}</div>`:''}${hide?'':ul(s.w,'read')}</li>`}).join('')}</ol>`:'')
+ +(o.rows?`<div class="rows">${o.rows.map(s=>`<div class="row">${s.k?keys(s.k):`<span dir="rtl">${s.n}</span>`}${hide?'':`${s.k?see(s.r):''}<span class="v ${id=='rl'?'':s.ok?'good':'wrong'}" dir="rtl">${s.v}</span>`}</div>`).join('')}</div>`:'')
+ +(hide?ul(o.rd===undefined?x.rd:o.rd,'read'):'')
+ +(o.alt?`<details class="alt"><summary>${o.altT||'ما ضبطت Σ؟ هذي طريقة ثانية'}</summary>${o.alt.map(s=>`<p>${s.n}</p><div class="row">${keys(s.k)}${hide?'':see(s.r)}</div>`).join('')}</details>`:'')
+ +(x.ex?`<details class="alt"><summary>حالات خاصة</summary>${ul(x.ex,'read')}</details>`:'')};
+const final=(id,v)=>{const o=RX[id].go(v);return o.a??(o.rows?(o.x.length?o.x.map(mn).join(' , '):'ولا واحد'):'')};
+
+/* ---- the 40 review questions; r = [recipe, numbers] ---- */
+const D=s=>'$'+s+'$';
+const fl=(t,q,a,r)=>({t,q,f:['answer'],a:[a],r}), mc=(t,q,o,a,r,m)=>({t,q,o,a:[].concat(a),r,m});
+const qr=(a,d,o)=>{const z=dv(a,d),r=[a<0?'qn':'qp',[Math.abs(a),d]],q=`Identify the quotient and remainder when $${mn(a)}$ is divided by $${d}$.`;return o?{t:'qr',q,o,a:[o.indexOf(`(${mn(z.q)}, ${z.r})`)],r}:{t:'qr',q,f:['quotient','remainder'],a:[z.q,z.r],r}};
+const mod=(a,d)=>fl('mod',`Evaluate: $${mn(a)} mod ${d}$`,md(a,d),[a<0?'mn':'mp',[Math.abs(a),d]]);
+const Pq=(n,r)=>fl('pc',`Find the value of $P(${n}, ${r})$.`,fact(n)/fact(n-r),['pp',[n,r]]), Cq=(n,r)=>fl('pc',`Find the value of $C(${n}, ${r})$.`,C(n,r),['pk',[n,r]]);
+const cnt=(kind,n,k,coin)=>{const id={exactly:'e1','at most':'e2','at least':'e3'}[kind];let a=0;for(let i=0;i<=n;i++)if(kind=='exactly'?i==k:kind=='at most'?i<=k:i>=k)a+=C(n,i);
+ return fl('bits',coin?`A coin is flipped $${n}$ times. How many possible outcomes contain ${kind} $${k}$ heads?`:`How many bit strings of length $${n}$ have ${kind} $${k}$ 1s?`,a,[id,[n,k]])};
+const S3='1^{3} + 2^{3} + … + k^{3}', S1='1/(1·2) + 1/(2·3) + … + 1/(k(k+1))', H3='If '+S3+' = (k(k+1)/2)^{2}, then ', IND='Let P(n): $1/(1·2) + 1/(2·3) + … + 1/(n(n+1)) = n/(n+1)$. ';
+const Q=[
+mc('div','Identify the numbers that are divisible by $17$. (Check all that apply.)',['68','84','357','1001'],[0,2],['dd',[17,68,84,357,1001]],1),
+qr(19,7,['(4, 3)','(1, 2)','(3, 4)','(2, 5)']),qr(-111,11,['(−11, 10)','(7, 9)','(10, −7)','(12, 5)']),qr(789,23,['(8, 12)','(34, 7)','(23, 9)','(19, 5)']),
+qr(0,19),qr(958,13),qr(3,5),mod(-21,2),mod(-21,2),mod(141,7),mod(-98,13),mod(194,19),
+mc('prime','Identify the integers that are prime. (Check all that apply.)',['21','29','71','97','111','143'],[1,2,3],['pr',[21,29,71,97,111,143]],1),
+fl('prime','The greatest prime factor of $529$ is:',23,['pg',[529]]),fl('prime','The smallest prime factor of $667$ is:',23,['pg',[667]]),
+mc('prime','Identify the prime factorization of $10!$.',['2^{7}·3^{4}·5^{3}·7','2^{8}·3^{2}·5^{2}·7','2^{6}·3^{8}·5^{2}·7','2^{8}·3^{4}·5^{2}·7'],3,['pt',[10]]),
+mc('rel','Identify the positive integers that are <b>not</b> relatively prime to $28$. (Check all that apply.)',['13','2','7','17','4'],[1,2,4],['rl',[28,13,2,7,17,4]],1),
+mc('ind','Let P(n): $1^{3} + 2^{3} + … + n^{3} = (n(n+1)/2)^{2}$. What do you need to prove in the inductive step?',[H3+S3+' = ((k+1)(k+2)/2)^{2}.',H3+S3+' + (k+1)^{3} = ((k+1)(k+2)/2)^{2}.',H3+S3+' + (k+1)^{3} = ((k+1)(k+2)/2)^{3}.',H3+S3+' + (k+1)^{3} = (k(k+1)/2)^{2}.'],1,['i3',[]]),
+mc('ind',IND+'Identify the inductive hypothesis.',['Assume P(k) for some integer k > 0: '+S1+' = (k−1)/(k+1).','Assume P(k) for some integer k > 0: '+S1+' = k/(k+1).','Assume P(k) for some integer k < 0: '+S1+' = (k−1)/(k+1).','Assume P(k) for some integer k > 0: '+S1+' = (k+1)/(k+2).'],1,['i1',[]]),
+mc('ind',IND+'Identify the statement P(k+1).',[S1+' + 1/((k+1)(k+2)) = (k+1)/(k+2), for a specific k > 0.',S1+' + 1/((k−1)(k+2)) = (k+1)/(k+2), for a specific k < 0.',S1+' + 1/((k+1)(k−1)) = (k+1)/(k+2), for a specific k > 0.',S1+' + 1/((k+1)(k−2)) = (k+1)/(k+2), for a specific k < 0.'],0,['i2',[]]),
+fl('pc','Find the total number of different permutations of the set $\u007Ba, b, c, d, e, f, g\u007D$.',5040,['pf',[7]]),
+Pq(6,3),Pq(6,4),Pq(8,0),Cq(5,2),Cq(5,5),cnt('exactly',12,4),cnt('at most',9,4),cnt('at least',10,4),cnt('exactly',9,3,1),cnt('at least',10,3,1),
+fl('bin','Find the coefficient of $x^{3}y^{8}$ in $(x + y)^{11}$.',165,['b1',[11,3]]),
+fl('bin','How many terms are there in the expansion of $(x + y)^{120}$ after like terms are collected?',121,['bt',[120]]),
+fl('bin','What is the coefficient of $x^{5}$ in $(1 + x)^{11}$?',462,['b0',[11,5]]),
+mc('bin','Find the coefficient of $x^{12}$ in $(2 − x)^{19}$.',['−5696528','6025683','4859625','6449664'],3,['b2',[2,19,12,-1]]),
+mc('bin','What is the coefficient of $x^{95}y^{105}$ in the expansion of $(2x − 3y)^{200}$?',['−2^{95}·3^{105}·C(110, 105)','2^{95}·3^{105}·C(110, 105)','−2^{95}·3^{105}·C(200, 105)','2^{95}·3^{105}·C(200, 105)'],2,['bb',[200,105,-1]]),
+mc('bin','Identify the expression obtained when $(3x^{4} − 2y^{3})^{5}$ is expanded using the binomial theorem.',['243x^{20} − 810x^{16}y^{3} − 1080x^{12}y^{6} + 720x^{8}y^{9} + 240x^{4}y^{12} − 32y^{15}','243x^{20} + 810x^{16}y^{3} − 1080x^{12}y^{6} − 720x^{8}y^{9} + 240x^{4}y^{12} − 32y^{15}','243x^{20} − 810x^{16}y^{3} + 1080x^{12}y^{6} + 720x^{8}y^{9} + 240x^{4}y^{12} + 32y^{15}','243x^{20} − 810x^{16}y^{3} + 1080x^{12}y^{6} − 720x^{8}y^{9} + 240x^{4}y^{12} − 32y^{15}'],3,['be',[3,2,5,-1]]),
+fl('bin','What is the coefficient of $x^{8}y^{9}$ in the expansion of $(3x + 2y)^{17}$?',81662929920,['b3',[3,2,17,8,1]]),
+mc('bin','Identify the expression obtained when $(3x − y^{2})^{4}$ is expanded using the binomial theorem.',['81x^{4} − 108x^{3}y^{2} + 54x^{2}y^{4} − 12xy^{6} + y^{8}','81x^{4} − 108x^{3}y^{2} − 54x^{2}y^{4} + 12xy^{6} + y^{8}','−81x^{4} + 108x^{3}y^{2} − 54x^{2}y^{4} − 12xy^{6} + y^{8}','−81x^{4} − 108x^{3}y^{2} + 54x^{2}y^{4} − 12xy^{6} − y^{8}'],0,['be',[3,1,4,-1]]),
+mc('mod','Identify the integers that are congruent to $5$ modulo $13$. (Check all that apply.)',['103','−34','−122','96'],[1,3],['mc',[5,13,103,-34,-122,96]],1)
+].map((q,i)=>({...q,id:i+1}));
+
+/* ---- endless questions, same shapes as the sheet ---- */
+const PR=[];for(let i=23;i<168;i++)if(isP(i))PR.push(i);
+const multi=(t,q,items,rid,pre)=>{items=shuf(items);return mc(t,q+' (Check all that apply.)',items.map(x=>mn(x[0])),items.flatMap((x,i)=>x[1]?[i]:[]),[rid,[...pre,...items.map(x=>x[0])]],1)};
+const uniq=(n,f)=>{const m=new Map();let g=0;while(m.size<n&&g++<500){const x=f();m.set(x[0],x)}return[...m.values()]};
+const some=(n,f)=>{let a;do a=uniq(n,f);while(!a.some(x=>x[1])||a.every(x=>x[1]));return a};
+const IT=[
+['1 + 2 + … + ','k','(k+1)','k(k+1)/2','(k+1)(k+2)/2','k(k+2)/2'],
+['1 + 3 + 5 + … + ','(2k−1)','(2k+1)','k^{2}','(k+1)^{2}','(k+2)^{2}'],
+['1^{2} + 2^{2} + … + ','k^{2}','(k+1)^{2}','k(k+1)(2k+1)/6','(k+1)(k+2)(2k+3)/6','(k+1)(k+2)(2k+1)/6'],
+['1 + 2 + 2^{2} + … + ','2^{k}','2^{k+1}','2^{k+1} − 1','2^{k+2} − 1','2^{k+1} + 1'],
+['2 + 4 + 6 + … + ','2k','2(k+1)','k(k+1)','(k+1)(k+2)','k(k+2)']];
+const G={
+div(){const d=pick([7,11,13,17,19]);return multi('div',`Identify the numbers that are divisible by $${d}$.`,some(4,()=>{const n=d*R(4,40)+(R(0,1)?0:R(1,d-1));return[n,n%d==0]}),'dd',[d])},
+qr(){const d=R(6,25),k=R(0,9);return qr(k==0?R(1,d-1):k<6?-R(30,300):R(60,900),d)},
+mod(){if(R(0,2))return mod(R(0,2)?-R(20,200):R(50,300),R(5,19));
+ const m=R(6,15),c=R(1,m-1);return multi('mod',`Identify the integers that are congruent to $${c}$ modulo $${m}$.`,some(4,()=>{const n=c+m*R(-9,9)+(R(0,1)?0:R(1,m-1));return[n,md(n-c,m)==0]}),'mc',[c,m])},
+prime(){const k=R(0,2);if(k==0)return multi('prime','Identify the integers that are prime.',some(5,()=>R(0,1)?[pick(PR),true]:[pick([51,57,87,91,111,117,119,133,143,161]),false]),'pr',[]);
+ if(k==1){const ps=[11,13,17,19,23,29,31],p=pick(ps),q=pick(ps),b=R(0,1);return fl('prime',`The ${b?'greatest':'smallest'} prime factor of $${p*q}$ is:`,b?Math.max(p,q):Math.min(p,q),['pg',[p*q]])}
+ const n=R(6,12),f=facs(fact(n)),u=[...new Set(f)],e=u.map(p=>f.filter(x=>x==p).length),w=e=>u.map((p,i)=>p+(e[i]>1?`^{${e[i]}}`:'')).join('·'),ok=w(e),o=shuf([ok,w(e.map((x,i)=>i==0?x-1:x)),w(e.map((x,i)=>i==1?x+1:x)),w(e.map((x,i)=>i==2?x+1:x))]);
+ return mc('prime',`Identify the prime factorization of $${n}!$.`,o,o.indexOf(ok),['pt',[n]])},
+rel(){const n=pick([12,15,18,20,28,30,35,42,45,50]),b=R(0,3)>0;return multi('rel',`Identify the positive integers that are ${b?'<b>not</b> ':''}relatively prime to $${n}$.`,some(5,()=>{const x=R(2,40);return[x,(gcd(x,n)>1)==b]}),'rl',[n])},
+ind(){const[a,l,nx,r,r1,bad]=pick(IT),Sk=a+l,k=R(0,2),q=`Let P(n): $${(Sk+' = '+r).replace(/k/g,'n')}$ for positive integers n. `,I=`If ${Sk} = ${r}, then `;
+ let o=k==0?[`Assume P(k) for some integer k > 0: ${Sk} = ${r}.`,`Assume P(k) for some integer k < 0: ${Sk} = ${r}.`,`Assume P(k) for some integer k > 0: ${Sk} = ${r1}.`,`Assume P(k) for some integer k > 0: ${Sk} = ${bad}.`]:[`${Sk} + ${nx} = ${r1}`,`${Sk} = ${r1}`,`${Sk} + ${nx} = ${r}`,`${Sk} + ${nx} = ${bad}`].map(x=>k==2?I+x:x);
+ const c=o[0];o=shuf(o);const z=mc('ind',q+['Identify the inductive hypothesis.','Identify the statement P(k+1).','What do you need to prove in the inductive step?'][k],o,o.indexOf(c),null);z.s=k==0?`نفس معادلة السؤال، بس n صارت k، ومعها $k > 0$. آخرها $${r}$.`:`لازم يكون فيه الحد الزيادة $+ ${nx}$ وبعد = يكون $${r1}$ لأن كل k صارت $k+1$.`;return z},
+pc(){const k=R(0,4),n=R(5,10);if(k==0){const m=R(4,8);return fl('pc',`Find the total number of different permutations of the set $\u007B${'abcdefgh'.slice(0,m).split('').join(', ')}\u007D$.`,fact(m),['pf',[m]])}return k<3?Pq(n,R(0,4)):Cq(n,R(0,n))},
+bits(){const k=pick(['exactly','at most','at least']),n=R(5,11);return cnt(k,n,k=='exactly'?R(2,n-2):R(2,4),R(0,1))},
+bin(){const k=R(0,5);if(k==0){const n=R(15,300);return fl('bin',`How many terms are there in the expansion of $(x + y)^{${n}}$ after like terms are collected?`,n+1,['bt',[n]])}
+ if(k==1){const n=R(7,12),i=R(2,n-2);return fl('bin',`Find the coefficient of $x^{${i}}y^{${n-i}}$ in $(x + y)^{${n}}$.`,C(n,i),['b1',[n,i]])}
+ if(k<4){const A=R(2,5),n=R(7,14),p=R(2,n-1),s=R(0,2)?-1:1;return fl('bin',`Find the coefficient of $x^{${p}}$ in $(${A} ${s<0?'−':'+'} x)^{${n}}$.`,C(n,p)*A**(n-p)*s**p,['b2',[A,n,p,s]])}
+ const n=R(5,10),p=R(2,n-2),A=R(2,4),B=R(2,4),s=R(0,1)?-1:1;return fl('bin',`What is the coefficient of $x^{${p}}y^{${n-p}}$ in the expansion of $(${A}x ${s<0?'−':'+'} ${B}y)^{${n}}$?`,C(n,p)*A**p*(s*B)**(n-p),['b3',[A,B,n,p,s]])}
+};
+const MIX={div:1,qr:3,mod:3,prime:2,rel:1,ind:2,pc:3,bits:2,bin:3};
+
+/* ---- state ---- */
+const KEY='final-tricks-v1';let S={st:{},p:{f:'all',id:1},d:{t:'bin'},m:null};
+const load=o=>{if(o&&o.st)S={...S,...o}};try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const num=s=>{s=String(s??'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[−–—]/g,'-').replace(/[\s,٬،]/g,'');return /^[-+]?\d+$/.test(s)?+s:NaN};
+const right=(q,v=[])=>q.f?q.a.every((a,i)=>num(v[i])===a):v.length==q.a.length&&q.a.every(a=>v.includes(a));
+const empty=(q,v=[])=>q.f?!q.f.every((_,i)=>String(v[i]??'').trim()):!v.length;
+const body=(q,v=[],done)=>`<div class="q">${F(q.q)}</div>`+(q.f?`<div class="fill">${q.f.map((l,i)=>`<label>${l}<input id="f${i}" data-f="${i}" autocomplete="off" autocapitalize="off" value="${String(v[i]??'').replace(/[&"<]/g,'')}" ${done?'disabled':''}></label>`).join('')}</div>`
+ :`<div class="opts" role="${q.m?'group':'radiogroup'}">${q.o.map((o,i)=>{const on=v.includes(i),y=q.a.includes(i);return`<button class="opt ${q.m?'sq':''} ${done?y?'y':on?'n':'':''}" role="${q.m?'checkbox':'radio'}" aria-checked="${on}" data-o="${i}" ${done?'disabled':''}><i>${'ABCDEF'[i]}</i><span>${sup(o)}</span></button>`}).join('')}</div>`);
+const ans=q=>q.f?q.f.map((l,i)=>(q.f.length>1?l+' = ':'')+mn(q.a[i])).join(', '):q.a.map(i=>'ABCDEF'[i]).join(', ');
+const sol=(q,h)=>q.r?`<div class="${h?'hint':''}">${steps(...q.r,h)}${h||q.r[0]=='rl'?'':fin(...q.r)}</div>`:`<p class="${h?'hint':''}">${F(q.s||'')}</p>`;
+const result=(q,v)=>`<div class="res" role="status"><p class="big ${right(q,v)?'good':'wrong'}">${right(q,v)?'صح':'غلط، الجواب '+F('$'+ans(q)+'$')}</p>${sol(q)}</div>`;
+const hint=q=>sol(q,1);
+const chips=(list,cur)=>list.map(([k,n])=>`<button data-c="${k}" aria-pressed="${k==cur}">${n}</button>`).join('');
+
+/* ---- views ---- */
+const val=id=>S.r?.[id]?.length==RX[id].d.length?S.r[id]:RX[id].d;
+const fin=(id,v)=>{const f=final(id,v);return f!==''?`<p class="fin"><span>الجواب</span><bdi dir="ltr">${typeof f=='number'?mn(f):f}</bdi></p>`:''};
+const outH=id=>{const x=RX[id],v=val(id).map(n=>num(n));if(v.some(n=>!Number.isFinite(n))||x.lim&&!x.lim(v))return'<p class="wrong">الأرقام ناقصة أو ما تركب مع شكل السؤال.</p>';return steps(id,v)+fin(id,v)};
+const card=id=>{const x=RX[id],v=val(id);return`<article class="rx" id="r-${id}"><div class="q">${x.h.replace(/\{(s?)(\d)\}/g,(_,s,i)=>s?`<button class="sgn" data-s="${id}" data-i="${i}" aria-label="تبديل الإشارة">${v[i]<0?'−':'+'}</button>`:`<input class="slot ${x.o!=null&&i>=x.o?'o':'c'+i}" id="s-${id}-${i}" data-r="${id}" data-i="${i}" aria-label="رقم" autocomplete="off" style="--w:${String(v[i]).length}" value="${mn(String(v[i]).replace(/[&"<]/g,''))}">`).replace('{q}',`<span class="der ${id=='b3'?'c4':id[0]=='e'?'c0':''}" data-d="q">${x.q?x.q(v):''}</span>`).replace('{w}',`<span class="der c1" data-d="w">${x.w?x.w(v):''}</span>`)}</div><div class="o">${outH(id)}</div></article>`};
+const upd=id=>{const e=$('#r-'+id),x=RX[id],v=val(id).map(num);e.querySelector('.o').innerHTML=outH(id);e.querySelectorAll('[data-d]').forEach(d=>{const n=x[d.dataset.d](v);d.textContent=Number.isFinite(n)?n:'؟'})};
+$('#tests').innerHTML=[['nCr',[5,'nCr',2,'='],'10',''],['الكسر',[17,'÷',5,'=','MIX'],'3 '+fr(2,5),'طلعت فاصلة بعد علامة = ؟ نضغط <bdi dir="ltr">S⇔D</bdi> مرة لين يصير كسر، ثم نكمل.'],['الأس والسهم',[2,'^',3,'×',5,'='],'40','طلع 32768؟ يعني نسينا السهم الأحمر.'],['Σ',['Σ',9,'nCr','X','▶',0,'▶',4,'='],'256','فيه زرين log. المطلوب اللي تحت ON وعليه مربعات.']].map(([n,k,r,t])=>`<div><h3>${n}</h3><div class="row">${keys(k)}${see(r)}</div>${t?`<p>${t}</p>`:''}</div>`).join('');$('#jump').innerHTML=T.map(t=>`<button data-jump="${t.id}">${t.n}</button>`).join('');
+function home(){$('#top').innerHTML=card('b2');
+ $('#tricks').innerHTML=T.map(t=>`<section class="grp" id="t-${t.id}"><header><h2>${t.n}</h2><button data-drill="${t.id}">تدريب عليها</button></header>${Object.keys(RX).filter(k=>RX[k].t==t.id&&k!='b2').map(card).join('')}</section>`).join('')}
+function bubbles(){
+ $('#sheet').innerHTML=T.map(t=>`<div><b>${t.n}</b><span>${Q.filter(q=>q.t==t.id).map(q=>{const s=S.st[q.id];return`<button class="dot ${s===1?'r':s===0?'w':''}" data-q="${q.id}" aria-label="سؤال ${q.id}${s===1?' صح':s===0?' غلط':''}">${q.id}</button>`}).join('')}</span></div>`).join('');
+ const v=Object.values(S.st),r=v.filter(x=>x===1).length,w=v.length-r;
+ $('#prog').textContent=v.length?`${r} صح، ${w} غلط، ${40-v.length} باقي. الضغط على أي رقم يفتح سؤاله.`:'كل دائرة سؤال من الورقة. الصح يتعبّى أسود، والغلط أحمر.'}
+const plist=()=>Q.filter(q=>S.p.f=='all'||(S.p.f=='bad'?S.st[q.id]===0||q.id==S.p.id&&S.p.keep:q.t==S.p.f));
+function prac(){bubbles();
+ $('#pf').innerHTML=chips([['all','الكل'],['bad','الغلط فقط'],...T.map(t=>[t.id,t.n])],S.p.f);
+ const l=plist();if(!l.length){$('#pc').innerHTML='<p>ما فيه أسئلة غلط الحين.</p>';return}
+ let i=l.findIndex(q=>q.id==S.p.id);if(i<0){i=0;S.p={f:S.p.f,id:l[0].id}}const q=l[i],p=S.p;
+ $('#pc').innerHTML=`<div class="meta"><span>سؤال ${q.id}، ${TN[q.t].n}</span><span>${i+1} من ${l.length}</span></div>${body(q,p.v,p.done)}${p.done?result(q,p.v):p.h?hint(q):''}<div class="acts">${p.done?`<button class="main" data-a="next">التالي</button><button data-a="again">إعادة السؤال</button>`:`<button class="main" data-a="check">تحقق</button><button data-a="hint">${p.h?'إخفاء الأزرار':'وش أضغط؟'}</button><button data-a="next">تخطي</button>`}<button data-a="prev">السابق</button></div>`}
+/* 'my': only the topics already learned, one of each per round in random order; the binomial shapes that have no generator come from the sheet */
+const MY=['bin','qr','mod','pc','bits','prime'];
+function newD(){const t=S.d.t;let bag=S.d.bag||[],id=t=='mix'?pick(T).id:t;if(t=='my'){if(!bag.length){bag=shuf(MY);if(S.d.q&&bag[0]==S.d.q.t)bag.push(bag.shift())}id=bag[0];bag=bag.slice(1)}
+ S.d={t,run:S.d.run||0,bag,q:t=='my'&&id=='bin'&&!R(0,3)?pick(Q.filter(q=>q.r&&['b0','be','bb'].includes(q.r[0]))):G[id]()}}
+function drill(){if(!S.d.q)newD();const d=S.d;
+ $('#df').innerHTML=chips([['my',`اللي عرفتهم (${MY.length} مواضيع)`],['mix','خليط من الكل'],...T.map(t=>[t.id,t.n])],d.t);
+ $('#dc').innerHTML=`<div class="meta"><span>${TN[d.q.t].n}</span><span>صح ورا بعض: ${d.run||0}</span></div>${body(d.q,d.v,d.done)}${d.done?result(d.q,d.v):d.h?hint(d.q):''}<div class="acts">${d.done?'<button class="main" data-a="next">سؤال جديد</button>':`<button class="main" data-a="check">تحقق</button><button data-a="hint">${d.h?'إخفاء الأزرار':'وش أضغط؟'}</button><button data-a="next">تخطي</button>`}</div>`}
+const clock=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function mock(){const m=S.m,b=$('#mc');
+ if(!m){b.innerHTML=`<p class="note">بدون مساعدة وبدون تصحيح لين النهاية، مثل الاختبار. الوقت ينحسب من البداية.</p><div class="start"><div><h3>20 سؤال بأرقام جديدة</h3><p>نفس نسب المواضيع في ورقة المراجعة تقريباً. ينفع يتكرر أكثر من مرة.</p><button class="main" data-m="20">بدء الاختبار</button></div><div><h3>الأربعين نفسها</h3><p>أسئلة الورقة كلها بترتيب عشوائي.</p><button data-m="40">بدء الاختبار</button></div></div>`;return}
+ if(m.end){const bad=m.qs.map((q,i)=>[q,m.v[i]||[]]).filter(([q,v])=>!right(q,v)),n=m.qs.length,ts=T.map(t=>[t,bad.filter(([q])=>q.t==t.id).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+  b.innerHTML=`<div class="score"><p class="big"><bdi dir="ltr">${n-bad.length} / ${n}</bdi></p><p>${Math.round((n-bad.length)/n*100)}% في ${clock(m.end-m.t0)} دقيقة</p></div>${ts.length?`<h3>المواضيع اللي تحتاج تدريب</h3><div class="chips">${ts.map(([t,c])=>`<button data-drill="${t.id}">${t.n}: ${c} غلط</button>`).join('')}</div>`:''}<div class="acts" style="margin-bottom:20px"><button class="main" data-a="reset">اختبار جديد</button></div>${bad.map(([q,v])=>`<div class="miss">${body(q,v,true)}${result(q,v)}</div>`).join('')}`;return}
+ const q=m.qs[m.i],left=m.qs.filter((q,i)=>empty(q,m.v[i])).length;
+ b.innerHTML=`<div class="chips">${m.qs.map((q,i)=>`<button class="jump" style="min-width:44px;padding:4px" data-j="${i}" aria-pressed="${i==m.i}">${empty(q,m.v[i])?i+1:'<b>'+(i+1)+'•</b>'}</button>`).join('')}</div><div class="card"><div class="meta"><span>سؤال ${m.i+1} من ${m.qs.length}</span><span id="clock">${clock(Date.now()-m.t0)}</span></div>${body(q,m.v[m.i])}${m.sure?`<p class="trap">باقي ${left} سؤال بدون جواب. الضغط على إنهاء مرة ثانية يسلّم الاختبار.</p>`:''}<div class="acts">${m.i<m.qs.length-1?'<button class="main" data-a="next">التالي</button>':''}${m.i?'<button data-a="prev">السابق</button>':''}<button ${m.i==m.qs.length-1?'class="main"':''} data-a="end">إنهاء وتصحيح</button></div></div>`}
+const V={tricks:home,practice:prac,drill,mock};let cur;
+function show(){const h=location.hash.slice(1);cur=V[h]?h:'tricks';for(const k in V)$('#v-'+k).hidden=k!=cur;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));V[cur]();save()}
+const go=h=>{if(location.hash=='#'+h)show();else location.hash=h;scrollTo(0,0)};
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+
+/* ---- events ---- */
+const box=()=>cur=='practice'?S.p:cur=='drill'?S.d:S.m;
+const curQ=()=>cur=='practice'?Q[S.p.id-1]:cur=='drill'?S.d.q:S.m&&!S.m.end&&S.m.qs[S.m.i];
+const getV=()=>cur=='mock'?S.m.v[S.m.i]||[]:box().v||[], setV=v=>{if(cur=='mock')S.m.v[S.m.i]=v;else box().v=v};
+function step(n){const l=plist(),i=l.findIndex(q=>q.id==S.p.id),x=l[(i+n+l.length)%l.length];S.p={f:S.p.f,id:x.id}}
+function act(a){const b=box(),q=curQ();
+ if(cur=='mock'){if(a=='reset')S.m=null;else if(a=='next'){S.m.i=Math.min(S.m.i+1,S.m.qs.length-1);S.m.sure=0}else if(a=='prev'){S.m.i--;S.m.sure=0}else if(a=='end'){if(S.m.sure||!S.m.qs.some((q,i)=>empty(q,S.m.v[i])))S.m.end=Date.now();else S.m.sure=1}
+  if(a=='reset'||S.m.end)scrollTo(0,0)}
+ else if(a=='hint')b.h=!b.h;
+ else if(a=='check'){if(empty(q,b.v)){const f=$('#v-'+cur+' input');f&&f.focus();return}b.done=1;const ok=right(q,b.v);if(cur=='practice'){S.st[q.id]=ok?1:0;b.keep=1}else b.run=ok?(b.run||0)+1:0}
+ else if(a=='again')S.p={f:S.p.f,id:S.p.id,keep:1};
+ else if(a=='next')cur=='drill'?newD():step(1);
+ else if(a=='prev')step(-1);
+ show();const f=$('#v-'+cur+' input:not(:disabled)');if(a!='hint'&&f&&matchMedia('(pointer:fine)').matches)f.focus({preventScroll:true});else if(a=='check')$('#v-'+cur+' .acts .main')?.focus({preventScroll:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go)go(d.go);
+ else if(d.jump)$('#t-'+d.jump).scrollIntoView();
+ else if(d.s){const v=[...val(d.s)];v[d.i]=v[d.i]<0?1:-1;S.r={...S.r,[d.s]:v};b.textContent=v[d.i]<0?'−':'+';upd(d.s);save()}
+ else if(d.q){S.p={f:'all',id:+d.q};go('practice')}
+ else if(d.drill){S.d={t:d.drill};go('drill')}
+ else if(d.c){if(cur=='practice'){S.p={f:d.c,id:0}}else S.d={t:d.c};show()}
+ else if(d.o){const i=+d.o,q=curQ(),v=getV();setV(q.m?v.includes(i)?v.filter(x=>x!=i):[...v,i]:[i]);show();$(`#v-${cur} [data-o="${i}"]`)?.focus({preventScroll:true})}
+ else if(d.m){S.m={qs:d.m=='40'?shuf(Q):shuf(Object.entries(MIX).flatMap(([t,n])=>[...Array(n)].map(()=>G[t]()))),v:{},i:0,t0:Date.now()};show();scrollTo(0,0)}
+ else if(d.j){S.m.i=+d.j;S.m.sure=0;show()}
+ else if(d.a)act(d.a)});
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset.r;if(k){const v=[...val(k)];v[t.dataset.i]=t.value;S.r={...S.r,[k]:v};t.style.setProperty('--w',Math.max(1,t.value.length));upd(k);save();return}const i=t.dataset.f;if(i==null)return;const v=[...getV()];v[i]=e.target.value;setV(v);save()});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches('input[data-f]')){e.preventDefault();act(cur=='mock'?'next':'check')}});
+setInterval(()=>{const c=$('#clock');if(c&&S.m&&!S.m.end)c.textContent=clock(Date.now()-S.m.t0)},1000);
+window.claude?.hot?.snapshot?.(()=>S);
+const boot=d=>{load(d);if(!S.my){S.my=1;S.d={t:'my'}}show()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}</script></body></html>
